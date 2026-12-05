@@ -1,0 +1,14 @@
+/.work/
+/.venv/
+/dist/
+/build/
+/artifacts/
+/archive/retired-ui/artifacts/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.superpowers/
+.hallmark/
+evidence/*-lab/
+evidence/*-lab.*
+*.egg-info/

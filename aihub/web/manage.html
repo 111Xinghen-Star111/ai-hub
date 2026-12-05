@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="AI Hub 本地知识、Skill、MCP 与客户端配置工作台。">
+  <title>AI Hub · 本地管理</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    :root{--color-paper:#f4f6f0;--surface:#fff;--surface-soft:#edf1e8;--color-rule:#dbe0d6;--color-ink-rule:#aeb8a5;--color-ink:#20261b;--color-ink-2:#394535;--color-muted:#4d5849;--color-accent:#466500;--color-focus:#466500;--color-accent-2:#e6edd9;--color-accent-ink:#171e06;--rail:#fafbf7;--rail-ink:#20261b;--rail-dim:#4d5849;--rail-muted:#586455;--rail-rule:#dbe0d6;--rail-active:#e6edd9;--brand:#719624;--code-bg:#101612;--code-text:#eef0ea;--radius:14px}
+    :root[data-theme=dark]{--color-paper:#08090b;--surface:#101216;--surface-soft:#181c21;--color-rule:#272b30;--color-ink-rule:#434b51;--color-ink:#eef0ea;--color-ink-2:#cdd2c9;--color-muted:#a5acb4;--color-accent:#c9f45d;--color-focus:#c9f45d;--color-accent-2:#222b16;--color-accent-ink:#171e06;--rail:#0b0d0f;--rail-ink:#eef0ea;--rail-dim:#a5acb4;--rail-muted:#89919b;--rail-rule:#272b30;--rail-active:#222b16;--brand:#c9f45d;--scrim:#0009;--shadow-dialog:0 24px 80px #0008}
+    body{background:radial-gradient(740px 360px at 10% -8%,color-mix(in srgb,var(--color-accent) 11%,transparent),transparent 70%),var(--color-paper)}
+    .workspace-tool .layout{display:block}
+    .topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--color-paper) 88%,transparent);backdrop-filter:blur(16px)}
+    .workspace-tool .topbar{justify-content:flex-start;gap:16px}
+    .toolTrail{display:flex;align-items:center;gap:8px;color:var(--color-muted);font-size:12px;white-space:nowrap}
+    .toolTrail:before{content:"";width:7px;height:7px;border-radius:2px;background:var(--color-accent);transform:rotate(45deg)}
+    .toolTrail strong{color:var(--color-ink)}
+    .page-head{padding:21px 24px;margin-bottom:18px;border:1px solid var(--color-rule);border-radius:18px;background:linear-gradient(132deg,var(--surface-soft),var(--surface) 52%,color-mix(in srgb,var(--color-accent) 5%,var(--surface)))}
+    .page-head h1{font-size:clamp(23px,3vw,35px);letter-spacing:-.035em}
+    .panel-head{min-height:48px}
+    .button,.icon-button,.segment,.nav-item{border-radius:8px;transition:background .18s,border-color .18s,transform .18s}
+    a.button{text-decoration:none}
+    .button.primary{background:#c9f45d;border-color:#c9f45d;color:#171e06}
+    .button.primary:hover{background:#dbff7e}
+    .button.primary:disabled{background:var(--surface-soft);border-color:var(--color-rule);color:var(--color-muted)}
+    .preset-tile[data-highlighted]{border-color:var(--color-accent);background:linear-gradient(145deg,var(--color-accent-2),var(--surface) 68%)}
+    dialog.modal{border-radius:18px}
+    @media(prefers-reduced-motion:no-preference){
+      .page[aria-busy=false]>.page-head,.page[aria-busy=false]>.panel,.page[aria-busy=false]>.spaced,dialog.modal[open]{animation:managementEnter .26s cubic-bezier(.22,1,.36,1) backwards}
+      .page[aria-busy=false]>.spaced{animation-delay:55ms}
+    }
+    @keyframes managementEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:560px){.page-head{padding:16px}.toolTrail .trailGroup{display:none}.workspace-tool .topbar{gap:10px}}
+  </style>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" id="skip" href="#main">跳至主内容</a>
+  <div id="shell"></div>
+  <noscript><main class="no-script"><h1>AI Hub</h1><p>请启用 JavaScript，以连接本地知识库和客户端管理服务。 Enable JavaScript to open the local workspace.</p></main></noscript>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

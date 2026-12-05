@@ -1,0 +1,5 @@
+# Preserve byte-for-byte inputs used in SHA256 and license verification on Windows.
+aihub/knowledge_seed/** -text
+aihub/guide/ai-hub/SKILL.md -text
+项目说明.md -text
+showcase/AIHub.html -text
